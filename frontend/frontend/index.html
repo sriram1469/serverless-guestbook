@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vercel + AWS Live Project</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; background: #f4f4f9; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #0070f3; color: white; border: none; border-radius: 5px; }
+        #response { margin-top: 20px; font-weight: bold; color: #333; }
+    </style>
+</head>
+<body>
+    <h1>Vercel CDN + AWS Lambda Integration</h1>
+    <button onclick="fetchData()">Call AWS Backend</button>
+    <div id="response">Click the button to fetch data...</div>
+
+    <script>
+        async function fetchData() {
+            // REPLACE THIS URL AFTER PHASE 2
+            const API_URL = "YOUR_AWS_API_GATEWAY_URL_HERE"; 
+            try {
+                const res = await fetch(API_URL);
+                const data = await res.json();
+                document.getElementById('response').innerText = data.message;
+            } catch (err) {
+                document.getElementById('response').innerText = "Error connecting to AWS";
+            }
+        }
+    </script>
+</body>
+</html>
